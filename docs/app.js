@@ -688,6 +688,15 @@ var SHOW_POINTS = false;
 // 詳細の強さ・持ち時計・上がりの上位4頭の一覧（2026-11-10〜 出さない）
 var SHOW_RANK_LISTS = false;
 
+// 信頼・注意の一言（2026-11-29〜、horse_hints.py）。根拠は title に。印と確率は変えない
+function hintLine(r) {
+  if (!r.hints || !r.hints.length) return '';
+  return r.hints.map(function (x) {
+    var ic = x.kind === 'trust' ? '🛡️' : '⚠️';
+    return '<br><span class="jk" title="' + esc(x.why || '') + '">' + ic + esc(x.text) + (x.detail ? '：' + esc(x.detail) : '') + '</span>';
+  }).join('');
+}
+
 function renderHorsesTable(rows, d) {
   var kNames = kenshoPicks(d || {}).map(function (k) { return k.name; });   // 🔍 検証中の注目（表示だけ）
   // 死んでいる列は出さない: オッズが全行空ならオッズ列ごと省く
@@ -752,7 +761,7 @@ function renderHorsesTable(rows, d) {
     // 馬番。実際に馬券を買うときに必要なので馬名の前に置く(競馬新聞と同じ 印→番→馬名)
     html += '<td class="c uma">' + esc(r.umaban || '') + '</td>';
     // 騎手名（2026-10-04〜。make_commands の出馬表から。無い予想は出さない）
-    html += '<td>' + esc(r.name) + (kNames.indexOf(r.name) >= 0 ? ' <span title="検証中の注目（買いの合図ではありません）">🔍</span>' : '') + style + sw + (r.jockey ? ' <span class="jk">' + esc(r.jockey) + '</span>' : '') + '</td>';
+    html += '<td>' + esc(r.name) + (kNames.indexOf(r.name) >= 0 ? ' <span title="検証中の注目（買いの合図ではありません）">🔍</span>' : '') + style + sw + (r.jockey ? ' <span class="jk">' + esc(r.jockey) + '</span>' : '') + hintLine(r) + '</td>';
     if (hasChokyo) {
       if (r.chokyo_rank !== undefined) {
         var ck = r.chokyo_rank || {pct: 999, n: 0, rank: 0, loc: '', kind: '', days: 14};
@@ -780,6 +789,11 @@ function renderHorsesTable(rows, d) {
     html += '</tr>';
   });
   html += '</table></div>';
+  // 信頼・注意の一言（horse_hints.py、2026-11-29〜）。印と確率は変えていない読み物
+  if (rows.some(function (r) { return r.hints && r.hints.length; })) {
+    html += '<div class="note">🛡️信頼・⚠️注意 ＝ 2022〜26年の集計で、このシステムの同じ順位の馬より3着内が来やすい（来にくい）型。' +
+            '印と確率は変えていません（入れ替えて買うと当たりは上がらなかったので、目安の一言です）。</div>';
+  }
   // 説明はその列が見えている時だけ出す(スマホでは列ごと隠すので注記も隠す)
   // 2026-09 に本体へ足した項(V9.1 時計・V9.2 新馬の血統・V9.3 前走内容・V9.4 騎手の強さ・
   // V9.5 戦績と条件替わり)も adjust(=前日の総合点−実力の点数)に入るため、説明を追記した。
@@ -1063,9 +1077,11 @@ function markTable(d) {
   if (!hs.length) return '';
   return '<table class="demo-marks"><tr><th>印</th><th>番</th><th>馬名</th><th>勝つ確率</th><th>3着内</th></tr>' +
     hs.map(function (h) {
-      return '<tr><td>' + esc(h.mark) + '</td><td class="num">' + esc(h.umaban || '') + '</td><td>' + esc(h.name) +
+      return '<tr><td>' + esc(h.mark) + '</td><td class="num">' + esc(h.umaban || '') + '</td><td>' + esc(h.name) + hintLine(h) +
              '</td><td class="num">' + pct(h.mc_win) + '</td><td class="num">' + pct(h.top3_est) + '</td></tr>';
-    }).join('') + '</table>';
+    }).join('') + '</table>' +
+    (hs.some(function (h) { return h.hints && h.hints.length; })
+      ? '<div class="note">🛡️信頼・⚠️注意 ＝ このシステムの同じ順位の馬より3着内が来やすい（来にくい）型（2022〜26年の集計）。印と確率は変えていません。</div>' : '');
 }
 // 買い目をやさしい言葉に（2026-11-10〜）: 何を買うか・何が起きれば当たりか・過去どのくらい当たったか・当日のオッズでやめる条件
 var BET_HIT = {
