@@ -339,13 +339,25 @@ function renderDaySummary(rows) {
   rows.forEach(function (x) {
     var c = confPick(x.d);
     if (c) cl.push('<li><a href="#' + esc(raceAnchor(x.idx)) + '">' + esc(venueLabel(x.d)) + (x.d.race && x.d.race.no ? esc(x.d.race.no) + 'R' : '') + '</a>' +
-                   '　' + (c.umaban ? esc(c.umaban) + '番 ' : '') + esc(c.name) + '　<span class="note">勝つ確率 ' + pct(c.mc_win) + '</span></li>');
+                   '　' + (c.umaban ? esc(c.umaban) + '番 ' : '') + esc(c.name) + (confShield(x.d) ? ' 🛡️' : '') + '　<span class="note">勝つ確率 ' + pct(c.mc_win) + '</span></li>');
   });
   if (cl.length) {
     html += '<details class="note ks-box"><summary>🎯 自信上位 ' + cl.length + 'レース</summary>' +
             (String(((cl.length && rows[0]) ? rows[0].d.predicted_at : '') || '') >= CONF_BET_FROM
               ? '<div class="dim">勝つ確率1位の馬が45%以上のレース。その馬の<b>複勝が本線の買い目</b>です。過去は 3着以内 約87%・複勝の回収 約96%（ほとんど1番人気で配当は安め・回収は100%に届きません）。</div><ul class="ds-list">'
               : '<div class="dim">勝つ確率1位の馬が45%以上のレース。過去は その馬の勝率 約52%・3着以内 約88%（ほぼ1番人気で配当は安め）。記録中の目安で、買いの合図ではありません。</div><ul class="ds-list">') + cl.join('') + '</ul></details>';
+  }
+  // 2026-11-29〜: 🛡️ 試験運用（◎の前走が上がり最速 × 自信上位2割ほど、🎯以外）
+  var tl = [];
+  rows.forEach(function (x) {
+    var t = trialShield(x.d);
+    if (t) tl.push('<li><a href="#' + esc(raceAnchor(x.idx)) + '">' + esc(venueLabel(x.d)) + (x.d.race && x.d.race.no ? esc(x.d.race.no) + 'R' : '') + '</a>' +
+                   '　' + (t.umaban ? esc(t.umaban) + '番 ' : '') + esc(t.name) + '　<span class="note">勝つ確率 ' + pct(t.mc_win) + '</span></li>');
+  });
+  if (tl.length || cl.length) {
+    html += '<details class="note ks-box"><summary>🛡️ 上がり最速の◎ ' + tl.length + 'レース（試験運用）</summary>' +
+            '<div class="dim">🎯には届かないが勝つ確率が上位2割ほどで、◎の前走が上がり最速のレース。過去（2024〜26）3着以内 約87%。🎯の◎が上がり最速のレース（一覧の🛡️）は 約91%。記録中の目安で、買い目は変えていません。</div>' +
+            (tl.length ? '<ul class="ds-list">' + tl.join('') + '</ul>' : '<div class="dim">今日は該当なし。</div>') + '</details>';
   }
   // 2026-10-17〜: 検証中の注目（買い目とは別枠）
   var kl = [];
@@ -470,11 +482,14 @@ function renderVerdictCard(d, idx, opt) {
   }
   var cp = confPick(d);
   if (cp) {
-    html += '<div class="line">🎯 自信上位: ' + (cp.umaban ? esc(cp.umaban) + '番 ' : '') + '<b>' + esc(cp.name) + '</b>（勝つ確率 ' + pct(cp.mc_win) + '）' +
+    html += '<div class="line">🎯 自信上位' + (confShield(d) ? '🛡️' : '') + ': ' + (cp.umaban ? esc(cp.umaban) + '番 ' : '') + '<b>' + esc(cp.name) + '</b>（勝つ確率 ' + pct(cp.mc_win) + '）' +
             (isConfBet(d)
               ? ' <span class="note">勝つ確率45%以上のレース。この馬の<b>複勝が本線の買い目</b>です。過去は 3着以内 約87%・複勝の回収 約96%（ほとんど1番人気で配当は安め）</span></div>'
               : ' <span class="note">勝つ確率45%以上のレース。過去は この馬の勝率 約52%・3着以内 約88%。人気でも強い本命の目安で配当は安め。記録中の目安で、買いの合図ではありません</span></div>');
   }
+  if (confShield(d)) html += '<div class="line">🛡️ <span class="note">🎯の◎の前走が上がり最速。この形は過去（2024〜26）3着以内 約91%（🎯で一言なしは約84%）。いちばん堅い部類です</span></div>';
+  var ts = trialShield(d);
+  if (ts) html += '<div class="line">🛡️ 試験運用: ' + (ts.umaban ? esc(ts.umaban) + '番 ' : '') + '<b>' + esc(ts.name) + '</b>（勝つ確率 ' + pct(ts.mc_win) + '） <span class="note">勝つ確率が自信上位2割ほどで、◎の前走が上がり最速。過去（2024〜26）3着以内 約87%（🎯の一言なしと同じくらい）。記録中の目安で、買い目は変えていません</span></div>';
   // plainReason は動的部分に esc 済みの安全なHTMLを返す(強調と馬名を含むため二重エスケープしない)
   html += '<div class="line">' + plainReason(d) + '</div>';
 
@@ -958,6 +973,30 @@ function confPick(d) {
   return (top && top.mc_win >= CONF_TH) ? top : null;
 }
 
+/* 🛡️ ◎の前走が上がり最速（2026-11-29〜、HINT_SELECT_V8_20261129）。B-2 v8 の年 walk-forward 2024〜26:
+   自信上位10%で ◎3着内 91.4%（年 94/87/96）vs 一言なし 84.1%、自信上位20%で 87.0%（89/84/88）vs 76.6%。
+   ⚠️（前走逃げ切り・半年休み）の付いた◎は除く。印・確率・買い目は変えない */
+var CONF2_TH = 0.35;   // 自信上位20%相当（2026-10-18〜の公開済み予想で ◎の勝つ確率 0.35 以上が約2割。🎯の 0.45 は約7%）
+function topHorse(d) {
+  var top = null;
+  (d.horses || []).forEach(function (h) { if (h.mc_win != null && (!top || h.mc_win > top.mc_win)) top = h; });
+  return top;
+}
+function shieldTop(d) {
+  var t = topHorse(d), hs = (t && t.hints) || [];
+  var ag = hs.some(function (x) { return x.code === 'agari1'; }), warn = hs.some(function (x) { return x.kind === 'warn'; });
+  return (ag && !warn) ? t : null;
+}
+function confShield(d) { return confPick(d) && shieldTop(d) ? shieldTop(d) : null; }
+// 試験運用（2026-11-29〜）: 🎯ではないが ◎の確率が自信上位20%相当で、◎に🛡️上がり最速
+function trialShield(d) {
+  var dc = ((d && d.model) || {}).display_calib || {};
+  if (!dc.b2v5 || isOpHandicap(d) || isShinba(d) || confPick(d)) return null;
+  var t = shieldTop(d);
+  // 研究（HINT_SELECT_V8）の自信は v8 の勝つ確率（= 表示の勝つ確率 mc_win）なので、ここは conf_win（v7）でなく mc_win で見る
+  return (t && t.mc_win >= CONF2_TH) ? t : null;
+}
+
 /* 検証中の注目（2026-10-17〜、METRIC_GAP_20261017）。調教の順位がある予想だけ。
    ① 強さ1位かつ持ち時計1位 × 調教の終い上位1%以内、② 上がり1位 × 終い上位0.3%以内。表示だけ。 */
 function kenshoPicks(d) {
@@ -1066,7 +1105,8 @@ function shortVerdictLine(d) {
   var av = actionVerdictOf(d), tags = [];
   if (isShinba(d)) tags.push('新馬戦');
   if (isOpHandicap(d)) tags.push('OP以上のハンデ戦');
-  if (confPick(d)) tags.push('🎯自信上位');
+  if (confPick(d)) tags.push(confShield(d) ? '🎯🛡️自信上位' : '🎯自信上位');
+  if (trialShield(d)) tags.push('🛡️試験運用');
   if ((d.seihai || {}).fired) tags.push('🌈特別サイン');
   return '<span class="' + av.cls + '">' + esc(av.label) + '</span>' +
          (tags.length ? ' <span class="note">' + tags.map(esc).join('・') + '</span>' : '');
