@@ -232,7 +232,7 @@
       "adjust": 422.39277763254813,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 7,
       "breakdown": {
         "env": -22.279115469673513,
         "time": 97.21975173406442,
@@ -299,7 +299,7 @@
       "adjust": 203.26863861355605,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 1,
       "breakdown": {
         "env": -15.352404997456233,
         "time": 5.997269270943716,
@@ -365,7 +365,7 @@
       "adjust": 210.57550285086654,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 6,
       "breakdown": {
         "env": -6.91526677441999,
         "time": -55.09891280795488,
@@ -433,7 +433,7 @@
       "adjust": 22.247518230808055,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 3,
       "breakdown": {
         "env": -23.464787974066965,
         "time": 11.44711495550669,
@@ -500,7 +500,7 @@
       "adjust": -115.81140553204341,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 5,
       "breakdown": {
         "env": -1.7367261267437328,
         "time": -11.514069538184842,
@@ -567,7 +567,7 @@
       "adjust": -107.96361183632507,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 2,
       "breakdown": {
         "env": 0.4191561947095579,
         "time": 17.817014696562982,
@@ -633,7 +633,7 @@
       "adjust": -280.0460660644535,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 4,
       "breakdown": {
         "env": 0.01814878919003604,
         "time": 29.167379834196524,
@@ -701,7 +701,7 @@
       "adjust": -294.9414110905816,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 8,
       "breakdown": {
         "env": 45.672790401430575,
         "time": -11.675548145134657,
@@ -1019,11 +1019,81 @@
     "note": "過去のデータから拾った比較材料です。"
   },
   "result": {
-    "status": "結果待ち",
-    "reconciled_at": "2026-11-28",
-    "reason": "結果データ未更新(最新 20261128 < 20261129)",
+    "status": "確定",
+    "reconciled_at": "2026-11-29",
+    "source": "jra_data_*.csv(日付+馬名結線)",
+    "race_key": {
+      "kaisai": "5京8",
+      "r": "9",
+      "race_name": "白菊賞",
+      "atama": 8
+    },
+    "finish": [
+      "ティアラード",
+      "セーニョレガーレ",
+      "マーゴットプレ"
+    ],
+    "horses": [
+      {
+        "name": "タプティ",
+        "rank": 7,
+        "note": null
+      },
+      {
+        "name": "ティアラード",
+        "rank": 1,
+        "note": null
+      },
+      {
+        "name": "ビンチャリ",
+        "rank": 6,
+        "note": null
+      },
+      {
+        "name": "マーゴットプレ",
+        "rank": 3,
+        "note": null
+      },
+      {
+        "name": "モンサンラパージュ",
+        "rank": 5,
+        "note": null
+      },
+      {
+        "name": "セーニョレガーレ",
+        "rank": 2,
+        "note": null
+      },
+      {
+        "name": "チカバリエンテ",
+        "rank": 4,
+        "note": null
+      },
+      {
+        "name": "メイプルルビー",
+        "rank": 8,
+        "note": null
+      }
+    ],
     "unmatched": [],
-    "unmatched_n": 8
+    "bet": {
+      "tier": "none",
+      "axis": "タプティ",
+      "axis_rank": 7,
+      "axis_odds": 4.5,
+      "partners": [
+        "ティアラード",
+        "ビンチャリ",
+        "マーゴットプレ"
+      ],
+      "partners_src": "○▲△マーク(bets未パース)",
+      "in_odds_band": false,
+      "cost": 0.0,
+      "hit": null,
+      "payout": 0.0,
+      "note": "買い目なし → 見送った判断の事後確認(参考)。回収率には含めない"
+    },
+    "trials": []
   },
   "hints_ver": 2
 }

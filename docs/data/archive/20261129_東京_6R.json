@@ -187,7 +187,7 @@
       "adjust": 162.59179411896434,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 1,
       "breakdown": {
         "env": -26.76998244794217,
         "time": 38.6,
@@ -251,7 +251,7 @@
       "adjust": 56.13305931932268,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 3,
       "breakdown": {
         "env": -2.4960986786731567,
         "time": 38.6,
@@ -315,7 +315,7 @@
       "adjust": 4.6248606979575015,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 5,
       "breakdown": {
         "env": -87.27645169341989,
         "time": 38.6,
@@ -379,7 +379,7 @@
       "adjust": -49.6295944390522,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 4,
       "breakdown": {
         "env": -108.8122117542363,
         "time": 38.6,
@@ -443,7 +443,7 @@
       "adjust": -55.48966074519376,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 7,
       "breakdown": {
         "env": -100.16775927805494,
         "time": 38.6,
@@ -507,7 +507,7 @@
       "adjust": -64.36050288509159,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 2,
       "breakdown": {
         "env": -91.0052716955104,
         "time": 38.6,
@@ -571,7 +571,7 @@
       "adjust": -78.35406417873287,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 10,
       "breakdown": {
         "env": -97.5705772739225,
         "time": 38.6,
@@ -635,7 +635,7 @@
       "adjust": -97.10414017291009,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 9,
       "breakdown": {
         "env": -98.02802817472322,
         "time": 38.6,
@@ -699,7 +699,7 @@
       "adjust": -120.13992928161656,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 8,
       "breakdown": {
         "env": -106.68360325051671,
         "time": 38.6,
@@ -763,7 +763,7 @@
       "adjust": -137.02649160986812,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 11,
       "breakdown": {
         "env": -121.57365782703432,
         "time": 38.6,
@@ -827,7 +827,7 @@
       "adjust": -147.31866360706385,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 6,
       "breakdown": {
         "env": -110.28969070925088,
         "time": 38.6,
@@ -1116,11 +1116,96 @@
     "note": "過去のデータから拾った比較材料です。"
   },
   "result": {
-    "status": "結果待ち",
-    "reconciled_at": "2026-11-28",
-    "reason": "結果データ未更新(最新 20261128 < 20261129)",
+    "status": "確定",
+    "reconciled_at": "2026-11-29",
+    "source": "jra_data_*.csv(日付+馬名結線)",
+    "race_key": {
+      "kaisai": "5東8",
+      "r": "6",
+      "race_name": "２歳新馬",
+      "atama": 11
+    },
+    "finish": [
+      "レジューノワール",
+      "マーズウェーブ",
+      "リアライズプリマ"
+    ],
+    "horses": [
+      {
+        "name": "レジューノワール",
+        "rank": 1,
+        "note": null
+      },
+      {
+        "name": "リアライズプリマ",
+        "rank": 3,
+        "note": null
+      },
+      {
+        "name": "ローズエクエス",
+        "rank": 5,
+        "note": null
+      },
+      {
+        "name": "ガガインフェルノ",
+        "rank": 4,
+        "note": null
+      },
+      {
+        "name": "ヴェントディーオ",
+        "rank": 7,
+        "note": null
+      },
+      {
+        "name": "マーズウェーブ",
+        "rank": 2,
+        "note": null
+      },
+      {
+        "name": "サーモダイナミクス",
+        "rank": 10,
+        "note": null
+      },
+      {
+        "name": "ノードラマラマ",
+        "rank": 9,
+        "note": null
+      },
+      {
+        "name": "クドゥラカーミナ",
+        "rank": 8,
+        "note": null
+      },
+      {
+        "name": "ファインブレイヴ",
+        "rank": 11,
+        "note": null
+      },
+      {
+        "name": "ラスリーズプレミア",
+        "rank": 6,
+        "note": null
+      }
+    ],
     "unmatched": [],
-    "unmatched_n": 11
+    "bet": {
+      "tier": "none",
+      "axis": "レジューノワール",
+      "axis_rank": 1,
+      "axis_odds": 1.6,
+      "partners": [
+        "リアライズプリマ",
+        "ローズエクエス",
+        "ガガインフェルノ"
+      ],
+      "partners_src": "○▲△マーク(bets未パース)",
+      "in_odds_band": false,
+      "cost": 0.0,
+      "hit": null,
+      "payout": 0.0,
+      "note": "買い目なし → 見送った判断の事後確認(参考)。回収率には含めない"
+    },
+    "trials": []
   },
   "hints_ver": 2
 }
