@@ -1,0 +1,947 @@
+{
+  "schema": "format_prediction.v2",
+  "generated_at": "2026-12-05T20:16:33",
+  "predicted_at": "2026-12-05T18:55:58",
+  "race_id": "20261205_名芝1600_新馬",
+  "header": {
+    "date": "2026-12-05",
+    "venue": "名",
+    "surface": "芝",
+    "distance": 1600.0,
+    "race_class": "新馬",
+    "baba": "良_A",
+    "N": 9
+  },
+  "race": {
+    "date": "2026-12-06",
+    "no": 5,
+    "venue_code": "名",
+    "venue_name": "中京",
+    "handicap": false,
+    "post_time": "12:20",
+    "labeled": true,
+    "draft": false,
+    "warnings": []
+  },
+  "verdict": {
+    "value": "⚠️慎重",
+    "reason": "V27欠測(対象日より前に戦績を持つ馬が0頭(<3)・時計で語れない)→gap確定不可・慎重フォールバック",
+    "bet_tier": "none",
+    "gap_signal": null,
+    "trials": []
+  },
+  "axis_backing": null,
+  "bets": [
+    "買い目なし(推奨なしを明示=判断支援)"
+  ],
+  "bet_notes": [],
+  "venue_guidance": {
+    "mark": null,
+    "note": "会場の目安は使わない(2026-11-03〜)"
+  },
+  "seihai": {
+    "fired": false
+  },
+  "gap": {
+    "elo_gap_top2": 0.0,
+    "v27_gap_top2": null,
+    "elo_top2": [
+      "テーオーマカロン",
+      "リアライズビリーヴ"
+    ],
+    "v27_top2": null,
+    "big_e": false,
+    "big_v": null,
+    "overlap": null,
+    "state": "V27欠測",
+    "v27_missing": true,
+    "v27_reason": "対象日より前に戦績を持つ馬が0頭(<3)・時計で語れない",
+    "v27_source_latest": null,
+    "time_kind": "time2"
+  },
+  "rankings": {
+    "strength": [
+      {
+        "name": "テーオーマカロン",
+        "umaban": 2,
+        "value": 1350.0
+      },
+      {
+        "name": "リアライズビリーヴ",
+        "umaban": 5,
+        "value": 1350.0
+      },
+      {
+        "name": "モンシャルム",
+        "umaban": 6,
+        "value": 1350.0
+      },
+      {
+        "name": "ワイドジーガー",
+        "umaban": 9,
+        "value": 1350.0
+      }
+    ],
+    "time": null,
+    "time_kind": "time2",
+    "agari": null
+  },
+  "fallback": false,
+  "calib": {
+    "calib_ok_30R": true,
+    "calib_sample_n": 119,
+    "calibrated_temp": 55.89157191241541,
+    "using_calibrated_mc": true
+  },
+  "learning_profile": {
+    "available": true,
+    "cell": "名芝1600・MAIDEN",
+    "build_date": "2026-12-02",
+    "pin": 36.6,
+    "pkl": "phase1_cache_名_芝_1600m_MAIDEN.pkl",
+    "systems": [
+      {
+        "label": "展開",
+        "pct": 54.6,
+        "bars": "◉◉◉◎◎"
+      },
+      {
+        "label": "騎手",
+        "pct": 55.5,
+        "bars": "◉◉◉◎◎"
+      },
+      {
+        "label": "調教",
+        "pinned": true,
+        "pin": 36.6
+      },
+      {
+        "label": "厩舎",
+        "pct": 61.5,
+        "bars": "◉◉◉◎◎"
+      },
+      {
+        "label": "斤量",
+        "pct": 24.1,
+        "bars": "◉◎◎◎◎"
+      },
+      {
+        "label": "減衰",
+        "pct": 93.9,
+        "bars": "◉◉◉◉◉"
+      }
+    ],
+    "note": "※学習された係数の相対配置。係数の大小が予測寄与を保証するものではない"
+  },
+  "model": {
+    "engine": "V9.6",
+    "applied": {
+      "time": true,
+      "ped": true,
+      "trip": false,
+      "jstr": true,
+      "career": true,
+      "draw": true
+    },
+    "inferred": true,
+    "display_calib": {
+      "enabled": true,
+      "k": 1.94,
+      "eps": 0.12,
+      "cap": 0.5,
+      "b2": false,
+      "b2v2": false,
+      "b2v3": false,
+      "b2v4": false,
+      "b2v5": false,
+      "b2v6": false,
+      "b2v7": false,
+      "b2v8": false
+    }
+  },
+  "horses": [
+    {
+      "umaban": 2,
+      "mark": "◎",
+      "name": "テーオーマカロン",
+      "style": "—",
+      "jockey": "ルメール",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "ウッド",
+        "date": "12/2",
+        "rank": 236,
+        "n": 2164,
+        "pct": 10.9,
+        "time": 67.3,
+        "f1": 11.4,
+        "f1_rank": 82,
+        "f1_pct": 3.8,
+        "days": 14
+      },
+      "mc_win": 0.2300502258088876,
+      "top3_est": 0.6019666776145884,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1402.083289354861,
+      "adjust": 52.08328935486111,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -87.92616862114642,
+        "time": 38.6,
+        "ped": -9.20089259881885,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": 94.49196451226447,
+        "jockey_rate": 0.567926717557252,
+        "jockey_n": 605,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": 14.4065625,
+        "early": 1.7118235625619056,
+        "p_early": 0.4684439445466386,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.077,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 17.366,
+          "trainer": -93.754,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": -3.334,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 5,
+      "mark": "○",
+      "name": "リアライズビリーヴ",
+      "style": "—",
+      "jockey": "岩田望",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "坂路",
+        "date": "11/26",
+        "rank": 1230,
+        "n": 9831,
+        "pct": 12.5,
+        "time": 56.5,
+        "f1": 14.3,
+        "f1_rank": 2403,
+        "f1_pct": 24.4,
+        "days": 14
+      },
+      "mc_win": 0.15585234565801817,
+      "top3_est": 0.4595644363291213,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1356.6386397778635,
+      "adjust": 6.6386397778635455,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -59.24363683397344,
+        "time": 38.6,
+        "ped": 0.6842616803627841,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": 27.01415153330163,
+        "jockey_rate": 0.40609389671361507,
+        "jockey_n": 802,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": 0.0,
+        "early": -0.4161366018274304,
+        "p_early": 0.48301901416574367,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": -0.307,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 23.469,
+          "trainer": -80.106,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": 5.982,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 6,
+      "mark": "▲",
+      "name": "モンシャルム",
+      "style": "—",
+      "jockey": "Cデムーロ",
+      "chokyo": null,
+      "chokyo_rank": null,
+      "mc_win": 0.1520167669905923,
+      "top3_est": 0.4508567151279242,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1353.6805129821792,
+      "adjust": 3.6805129821791525,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -83.01607612052439,
+        "time": 38.6,
+        "ped": 12.389553680362784,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": 40.72857850593416,
+        "jockey_rate": 0.43898536585365855,
+        "jockey_n": 155,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": -4.8021875,
+        "early": -0.21935558359339802,
+        "p_early": 0.4816711989723599,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.077,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 0.0,
+          "trainer": -80.793,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": 5.982,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 9,
+      "mark": "△",
+      "name": "ワイドジーガー",
+      "style": "—",
+      "jockey": "川田",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "坂路",
+        "date": "11/23",
+        "rank": 339,
+        "n": 9831,
+        "pct": 3.4,
+        "time": 54.4,
+        "f1": 13.2,
+        "f1_rank": 1071,
+        "f1_pct": 10.9,
+        "days": 14
+      },
+      "mc_win": 0.14695280080492648,
+      "top3_est": 0.439147234174862,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1349.6471560977377,
+      "adjust": -0.35284390226229334,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -99.23636225823486,
+        "time": 38.6,
+        "ped": 8.969217117118035,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": 70.2366370203387,
+        "jockey_rate": 0.5097548845470693,
+        "jockey_n": 513,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": -19.20875,
+        "early": 0.28641421851581084,
+        "p_early": 0.4782070222455845,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": -0.307,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 14.706,
+          "trainer": -85.697,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": -19.657,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 7,
+      "mark": "",
+      "name": "ナムラファントム",
+      "style": "—",
+      "jockey": "三浦",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "ウッド",
+        "date": "12/2",
+        "rank": 34,
+        "n": 2164,
+        "pct": 1.6,
+        "time": 65.2,
+        "f1": 11.7,
+        "f1_rank": 313,
+        "f1_pct": 14.5,
+        "days": 14
+      },
+      "mc_win": 0.07890826365873659,
+      "top3_est": 0.258707367085041,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1272.4666603006294,
+      "adjust": -77.53333969937057,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -94.3171712045598,
+        "time": 38.6,
+        "ped": 17.781173032538675,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": -29.042185773740652,
+        "jockey_rate": 0.2716533333333333,
+        "jockey_n": 550,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": -9.604375,
+        "early": -0.9507807536088,
+        "p_early": 0.48668096041082154,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": -0.307,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 5.126,
+          "trainer": -96.836,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": 5.982,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 3,
+      "mark": "",
+      "name": "ベルクラージュ",
+      "style": "—",
+      "jockey": "田山",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "坂路",
+        "date": "12/2",
+        "rank": 1306,
+        "n": 9831,
+        "pct": 13.3,
+        "time": 56.7,
+        "f1": 14.0,
+        "f1_rank": 2126,
+        "f1_pct": 21.6,
+        "days": 14
+      },
+      "mc_win": 0.07614348586167922,
+      "top3_est": 0.25049704262508815,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1267.7958646579214,
+      "adjust": -82.20413534207864,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -86.81105053490496,
+        "time": 38.6,
+        "ped": 15.845060152832321,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": -59.410333535144154,
+        "jockey_rate": 0.19882105263157893,
+        "jockey_n": 805,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": 9.604375,
+        "early": -0.03218642486184531,
+        "p_early": 0.48038921843310267,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.461,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 25.965,
+          "trainer": -101.621,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": -3.334,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 1,
+      "mark": "",
+      "name": "マーガライト",
+      "style": "—",
+      "jockey": "斎藤",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "栗東",
+        "kind": "坂路",
+        "date": "11/22",
+        "rank": 709,
+        "n": 9831,
+        "pct": 7.2,
+        "time": 55.3,
+        "f1": 12.7,
+        "f1_rank": 287,
+        "f1_pct": 2.9,
+        "days": 14
+      },
+      "mc_win": 0.070444874325079,
+      "top3_est": 0.2333678171887199,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1257.4830654276686,
+      "adjust": -92.51693457233137,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -93.87267633323519,
+        "time": 38.6,
+        "ped": -13.574931086401659,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": -42.72626578213959,
+        "jockey_rate": 0.23883464566929133,
+        "jockey_n": 712,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": 19.20875,
+        "early": -0.15181137055492933,
+        "p_early": 0.481208567376206,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.077,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 10.962,
+          "trainer": -93.297,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": -3.334,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 4,
+      "mark": "",
+      "name": "ヨシノシーブリーム",
+      "style": "—",
+      "jockey": "石神道",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "美浦",
+        "kind": "坂路",
+        "date": "11/30",
+        "rank": 1287,
+        "n": 8720,
+        "pct": 14.8,
+        "time": 58.0,
+        "f1": 14.0,
+        "f1_rank": 1474,
+        "f1_pct": 16.9,
+        "days": 14
+      },
+      "mc_win": 0.04759271484586408,
+      "top3_est": 0.161947209771151,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1202.0705511382723,
+      "adjust": -147.92944886172768,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -131.61527840245128,
+        "time": 38.6,
+        "ped": -9.304982470800581,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": -50.646273240407304,
+        "jockey_rate": 0.21984,
+        "jockey_n": 0,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": 4.8021875,
+        "early": 0.23489775193150186,
+        "p_early": 0.4785598747564359,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.845,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 0.0,
+          "trainer": -125.913,
+          "vol": 0.0,
+          "env_clip": 5.068,
+          "bias": -3.334,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    },
+    {
+      "umaban": 8,
+      "mark": "",
+      "name": "カンジュクトマト",
+      "style": "—",
+      "jockey": "原",
+      "chokyo": null,
+      "chokyo_rank": {
+        "loc": "美浦",
+        "kind": "坂路",
+        "date": "11/30",
+        "rank": 1328,
+        "n": 8720,
+        "pct": 15.2,
+        "time": 58.2,
+        "f1": 13.9,
+        "f1_rank": 1417,
+        "f1_pct": 16.2,
+        "days": 14
+      },
+      "mc_win": 0.04203852204621668,
+      "top3_est": 0.14394550008350468,
+      "jitsuryoku": 1350.0,
+      "zenjitsu": 1182.8912390872854,
+      "adjust": -167.10876091271462,
+      "odds": null,
+      "swap": false,
+      "rank_result": null,
+      "breakdown": {
+        "env": -116.60460086655102,
+        "time": 38.6,
+        "ped": -23.588459507193498,
+        "trip": 0.0,
+        "trip_flags": [],
+        "jockey": -50.646273240407304,
+        "jockey_rate": 0.21984,
+        "jockey_n": 0,
+        "career": 0.0,
+        "career_flags": [
+          "履歴なし"
+        ],
+        "draw": -14.4065625,
+        "early": -0.46286479856279095,
+        "p_early": 0.4833390703077667,
+        "parts": {
+          "base": 1350.0,
+          "surf_dist": 0.0,
+          "mud": 0.0,
+          "cls": 0.0,
+          "peak": 0.0,
+          "peak_flag": 0.0,
+          "kinryo": 0.077,
+          "weight": 0.0,
+          "chokyo": 0.0,
+          "jbonus": 0.0,
+          "trainer": -114.382,
+          "vol": 0.0,
+          "env_clip": 0.0,
+          "bias": 5.982,
+          "pace": -8.281,
+          "hl": 0.0
+        }
+      }
+    }
+  ],
+  "yomimono": {
+    "version": 2,
+    "made_at": "2026-12-05T20:17",
+    "pace": {
+      "label": "遅め",
+      "dev": 0.72,
+      "reasons": [
+        "逃げ・先行候補 0頭（少ない→遅くなりやすい）",
+        "未勝利（遅くなりやすい）"
+      ]
+    },
+    "balance": {
+      "pred": 57.3,
+      "dev": 4.7,
+      "bin": "いつもよりスロー",
+      "course_prior": 52.63236714975845
+    },
+    "scenario": {
+      "tops": {
+        "速め": [
+          2,
+          5,
+          6,
+          9,
+          7
+        ],
+        "平均": [
+          2,
+          5,
+          6,
+          9,
+          7
+        ],
+        "スロー": [
+          2,
+          5,
+          6,
+          9,
+          7
+        ]
+      },
+      "d": [
+        -4.3,
+        4.7
+      ]
+    },
+    "paragraphs": [
+      "前半と後半の釣り合いの予想: いつもよりスロー（前半が緩んで上がり勝負）。過去の芝でこの予想の時、前に行く見込みの馬の3着内は34%（速め予想の時は21%）。",
+      "はっきりした逃げ馬はいません。過去の芝で逃げ候補0頭のレースは前半が緩みやすく、最初の角で3番手以内の馬の3着内率は37%（逃げ候補3頭以上だと31%）。誰が行くかで流れが決まります。",
+      "本体の予想位置では、前は2テーオーマカロン・9ワイドジーガー・4ヨシノシーブリーム、後ろは5リアライズビリーヴ・8カンジュクトマト・7ナムラファントム。",
+      "出走9頭のうち9頭は位置の記録が2走以下で、展開は読みにくいレースです。"
+    ],
+    "horses": [
+      {
+        "umaban": 2,
+        "name": "テーオーマカロン",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.468
+      },
+      {
+        "umaban": 5,
+        "name": "リアライズビリーヴ",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.483
+      },
+      {
+        "umaban": 6,
+        "name": "モンシャルム",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.482
+      },
+      {
+        "umaban": 9,
+        "name": "ワイドジーガー",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.478
+      },
+      {
+        "umaban": 7,
+        "name": "ナムラファントム",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.487
+      },
+      {
+        "umaban": 3,
+        "name": "ベルクラージュ",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.48
+      },
+      {
+        "umaban": 1,
+        "name": "マーガライト",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.481
+      },
+      {
+        "umaban": 4,
+        "name": "ヨシノシーブリーム",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.479
+      },
+      {
+        "umaban": 8,
+        "name": "カンジュクトマト",
+        "label": "わからない（走数が少ない）",
+        "desc": "わからない（走数が少ない）（最初の角 直近: 記録なし）",
+        "p_early": 0.483
+      }
+    ],
+    "note": "読み物（参考）: 過去の位置取りから作った展開の見立て。予想の印・確率には使っていない。"
+  },
+  "story": {
+    "version": 2,
+    "made_at": "2026-12-05T20:18",
+    "sections": {
+      "総括": [
+        "新馬戦は研究しとらん。人気の方が当てになるで。"
+      ],
+      "展開": [
+        "はっきりした逃げ馬がおらん。前半は緩みやすい顔ぶれや。",
+        "このコースのいつもより、前半が緩みそうな顔ぶれ。前に行く馬が残りやすいで。",
+        "キャリアの浅い馬が多く、位置取りは読みにくいわ。"
+      ],
+      "兄弟": [
+        "ワイドジーガーは母ワイドサファイアの子。兄弟にワイドラトゥール（愛知杯（G3）1着）がおる。"
+      ],
+      "騎手と厩舎": [
+        "ベルクラージュの田山騎手は中京芝1600m前後で3着内25%（芝全体は16%）や。"
+      ],
+      "調教": [
+        "ナムラファントムは12/2に栗東ウッドで65.2秒と全体の時計は上位。"
+      ]
+    },
+    "zenso": [
+      {
+        "u": 1,
+        "n": "マーガライト",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 2,
+        "n": "テーオーマカロン",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 3,
+        "n": "ベルクラージュ",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 4,
+        "n": "ヨシノシーブリーム",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 5,
+        "n": "リアライズビリーヴ",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 6,
+        "n": "モンシャルム",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 7,
+        "n": "ナムラファントム",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 8,
+        "n": "カンジュクトマト",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      },
+      {
+        "u": 9,
+        "n": "ワイドジーガー",
+        "race": "初出走",
+        "chaku": "",
+        "aite": "",
+        "nakami": ""
+      }
+    ],
+    "check": [],
+    "note": "過去のデータから拾った比較材料です。"
+  },
+  "hints_ver": 3
+}
