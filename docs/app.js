@@ -899,7 +899,7 @@ function renderFormation(d) {
   html += '<div class="note">読み方: 左ほど前、数字は馬番。( ) は並んで走る組（4角は内→外の順）、「-」は少し離れる。<br>' +
           '※ 各馬の過去の位置取り・枠順・距離・コースの傾向から作った予想で、この予想の買い目の根拠ではありません。<br>' +
           '※ ' + esc(f.accuracy_note || '') + '</div>';
-  if (f.replay) {
+  if (SHOW_REPLAY && f.replay) {
     // 展開を再生（参考）: 押した時だけ replay.js と courses.json を読み込む（予想だけ・実際の結果は含まない）
     var key = 'rp' + (++RP_SEQ);
     RP_DATA[key] = d;
@@ -912,6 +912,8 @@ function renderFormation(d) {
 
 /* 展開を再生（参考）: renderFormation が data.json をここに預け、ボタンで replay.js を読み込んで開く(2026-09-27) */
 var RP_SEQ = 0, RP_DATA = {}, RP_LOADING = null;
+/* 2026-12-08: 再生のボタンは出さない（ユーザー判断。部品 replay.js は残す。true で元に戻る） */
+var SHOW_REPLAY = false;
 /* replay.js を直したら上げる（ブラウザに残った古い版を読まないように） */
 var RP_JS_VER = '25';
 function loadReplayJs() {
@@ -1206,9 +1208,162 @@ function dayCheck(d, isBet) {
   return '<details class="day-check"' + (isBet ? ' open' : '') + '><summary>当日チェック（馬体重は発走の約70分前に発表）</summary><ul>' +
          lines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
 }
-function fullCard(d) {
-  return renderVerdictCard(d, undefined, { noSokatsu: true }).replace('<div class="verdict-block', '<div class="vb-inner');
+/* 「もっと見る」の中身（2026-12-09〜。旧: renderVerdictCard の流用）。数字と表を主役に: 比較材料は馬ごとの短い札にして表の中へ（行を押すと元の文）、
+   調教は 🌟・終い・全体の順位、印なしの🌟は実績の3着内、説明・注記は「表の見方・注記・くわしい数字」1つに畳む。 */
+// 印なしの🌟の実績（exp_unmarked_chokyo.py、2024〜26・8頭以上）: 表の3着内の見込みの帯ごとの実際の3着内。
+// 見込み10%未満は実際も同じ（6.2 vs 6.2）なので出さない。10〜20% → 16.6、20〜30% → 26.5（3年とも見込みより+1〜3pt）
+function starActual(t3) { return t3 >= 0.1 && t3 < 0.2 ? 17 : (t3 >= 0.2 && t3 < 0.3 ? 27 : null); }
+
+// 比較材料の欄 → 札の文字。文から短く作れるものは作る。tone: up / down / ''
+function chipOf(sec, p) {
+  var m;
+  switch (sec) {
+    case '3つの順位': return { t: '強さ・時計・上がり上位', tone: 'up' };
+    case '人気の落とし穴': return { t: /休み明け/.test(p) ? '休み明けの人気馬' : (/牝馬/.test(p) ? '牝馬（夏以外）' : '人気の落とし穴'), tone: 'down' };
+    case '見直し材料': return { t: '見直し', tone: 'up' };
+    case '巻き返し候補': return { t: '巻き返し候補', tone: 'up' };
+    case '前走のレベル': return /レベルの高い/.test(p) ? { t: '前走ハイレベル', tone: 'up' } : { t: '前走から勝ち馬なし', tone: '' };
+    case '舞台の実績': m = p.match(/(\d+-\d+-\d+-\d+)/); return { t: '同舞台 ' + (m ? m[1] : '実績'), tone: '' };
+    case '流れの向き': return { t: /速くなって/.test(p) ? '速い流れ向き' : (/遅く/.test(p) ? '遅い流れ向き' : '流れの向き'), tone: '' };
+    case '回り': m = p.match(/(左|右)回りが初めて/); if (m) return { t: m[1] + '回り初', tone: '' };
+                 m = p.match(/(左|右)回りで(\d+-\d+-\d+-\d+)/); return { t: m ? m[1] + '回り ' + m[2] : '回り', tone: '' };
+    case '騎手と厩舎': return { t: /叩いてから/.test(p) ? '厩舎: 叩き良化型' : '騎手・厩舎', tone: '' };
+    case '前走との差':
+      if (/連闘/.test(p)) return { t: '連闘', tone: '' };
+      m = p.match(/(\d+)mの距離(延長|短縮)/); if (m) return { t: (m[2] === '延長' ? '+' : '−') + m[1] + 'm', tone: '' };
+      m = p.match(/(中\d+週)/); if (m) return { t: m[1], tone: '' };
+      return { t: '前走との差', tone: '' };
+    case '斤量': m = p.match(/(\d+)kg(増|減)/); return { t: m ? '斤量' + (m[2] === '増' ? '+' : '−') + m[1] : '斤量', tone: '' };
+    case '休み明け': m = p.match(/約(\d+)か月/); return { t: m ? '休み明け' + m[1] + 'か月' : '休み明け', tone: '' };
+    case '調教': return { t: /終いは甘い/.test(p) ? '調教 終い甘め' : '調教 全体上位', tone: /終いは甘い/.test(p) ? 'down' : '' };
+    case '前走の形': m = p.match(/前走.*?は(.+?)で(\d+着)/); return { t: m ? '前走 ' + m[1].replace(/からの/, '→').slice(0, 12) + ' ' + m[2] : '前走の形', tone: '' };
+    case '血統': return { t: /得意/.test(p) ? '血統: この条件得意' : (/苦手/.test(p) ? '血統: この条件苦手' : '血統'), tone: '' };
+    case '持ち時計': return { t: /一番/.test(p) ? '持ち時計1位' : '持ち時計', tone: 'up' };
+    case '鞍上': m = p.match(/とは(\d+-\d+-\d+-\d+)/); return { t: (/戻る/.test(p) ? '鞍上戻り' : '乗り替わり') + (m ? ' ' + m[1] : ''), tone: '' };
+    case '兄弟': return { t: '兄弟に活躍馬', tone: '' };
+    case '勝ち上がり': return { t: /逃げ切り/.test(p) ? '前走 逃げ切り勝ち' : '前走 勝ち上がり', tone: '' };
+    case '展開の向き不向き': return { t: /助けがあった/.test(p) ? '前走 展開の助け' : (/向かん|不向き|逆/.test(p) ? '前走 展開不向き' : '前走の展開'), tone: /助けがあった/.test(p) ? 'down' : 'up' };
+    case 'データの外の馬': return { t: '地方・海外の前走', tone: '' };
+    case '経歴・陣営': return { t: /連覇/.test(p) ? '連覇がかかる' : '経歴', tone: '' };
+    case '気になる点': return { t: '気になる点', tone: 'down' };
+    case '時計の比較': return { t: '時計の比較', tone: 'up' };
+    default: return { t: sec, tone: '' };
+  }
 }
+
+// 比較材料を 馬ごと（馬名が1頭だけ出てくる文）と レース全体（それ以外）に分ける
+function splitStory(d) {
+  var per = {}, race = [];
+  var st = (d.story && d.story.sections) || {};
+  var names = (d.horses || []).map(function (h) { return h.name; }).filter(Boolean)
+    .sort(function (a, b) { return b.length - a.length; });   // 長い名前から（部分一致の取り違えを防ぐ）
+  Object.keys(st).forEach(function (sec) {
+    if (sec === '総括') return;
+    st[sec].forEach(function (p) {
+      var hit = [], rest = p;
+      names.forEach(function (n) { if (rest.indexOf(n) >= 0) { hit.push(n); rest = rest.split(n).join(''); } });
+      if (sec !== '展開' && hit.length === 1) (per[hit[0]] = per[hit[0]] || []).push({ sec: sec, p: p });
+      else race.push({ sec: sec, p: p });
+    });
+  });
+  return { per: per, race: race };
+}
+
+// 調教の列（今の表と同じ 🌟/🌟🌟 と終いの順位。くわしい内訳は押した時の欄へ）
+function ckCell(h) {
+  var c = h.chokyo_rank;
+  if (!h.chokyo && !(c && c.f1_pct !== undefined && c.f1_pct <= 1)) return '';
+  var both = c && c.pct <= 1 && c.f1_pct <= 1;
+  var star = h.chokyo ? (both ? '🌟🌟' : '🌟') : '';
+  var p = function (v) { return v < 1 ? v.toFixed(1) : Math.round(v); };
+  var amai = c && c.pct <= 5 && c.f1_pct > 15;
+  // 終いと全体の両方を出す（今の表と同じ「終い上位・全体上位」。列が細いので2行に）
+  return star + (c && c.f1_pct !== undefined ? '<br><span class="jk">終い' + p(c.f1_pct) + '%<br>全体' + p(c.pct) + '%' + (amai ? '<br>（終い甘め）' : '') + '</span>'
+                 : (c && c.pct !== undefined ? '<br><span class="jk">全体' + p(c.pct) + '%</span>' : ''));
+}
+function ckLine(h) {
+  var c = h.chokyo_rank;
+  if (!c || !(h.chokyo || c.f1_pct <= 1)) return '';
+  return '<p><span class="dm-sec">調教</span>' + esc(c.loc + c.kind + ' ' + (c.days || 14) + '日間 ' + c.n.toLocaleString() + '本中 終い' +
+         c.f1_rank.toLocaleString() + '位・全体' + c.rank.toLocaleString() + '位') + '</p>';
+}
+
+function horseTable(d) {
+  var hs = (d.horses || []).slice().sort(function (a, b) { return (b.mc_win || 0) - (a.mc_win || 0); });
+  var sp = splitStory(d);
+  var hasRes = hs.some(function (h) { return h.rank_result; });
+  var hasCk = hs.some(function (h) { return ckCell(h); });
+  var ncol = 5 + (hasCk ? 1 : 0) + (hasRes ? 1 : 0);
+  var html = '<div class="tablewrap"><table class="dm-tbl"><tr><th>印</th><th class="c uma">番</th><th>馬名</th>' + (hasCk ? '<th>調教</th>' : '') +
+             '<th class="num">勝率</th><th class="num">3着内</th>' + (hasRes ? '<th class="c">着</th>' : '') + '</tr>';
+  hs.forEach(function (h, i) {
+    var ck = ckCell(h);
+    var mats = (sp.per[h.name] || []).filter(function (m) { return !(m.sec === '調教' && ck && !/終いは甘い/.test(m.p)); });
+    var labels = mats.map(function (m) { var c = chipOf(m.sec, m.p); return (c.tone === 'up' ? '↑' : c.tone === 'down' ? '↓' : '') + esc(c.t); });
+    var sa = (h.chokyo && !h.mark) ? starActual(h.top3_est || 0) : null;
+    var lines = mats.map(function (m) { return '<p><span class="dm-sec">' + esc(m.sec) + '</span>' + esc(m.p) + '</p>'; }).join('') + ckLine(h);
+    var tap = lines ? ' dm-tap' : '';
+    html += '<tr class="dm-row' + tap + '" data-i="' + i + '">' +
+            '<td class="c">' + esc(h.mark || '') + '</td><td class="c uma">' + esc(h.umaban || '') + '</td>' +
+            '<td class="wrapcell">' + esc(h.name) + (h.jockey ? ' <span class="jk">' + esc(h.jockey) + '</span>' : '') + hintLine(h) +
+            (labels.length || lines ? '<div class="dm-mat">' + labels.join('・') + (lines ? ' <span class="dm-more">▸</span>' : '') + '</div>' : '') + '</td>' +
+            (hasCk ? '<td class="seihai c dm-ck">' + ck + '</td>' : '') +
+            '<td class="num">' + pct(h.mc_win) + '</td>' +
+            '<td class="num">' + pct(h.top3_est) + (sa ? '<br><span class="jk" title="印なしで🌟、見込みが同じくらいの馬の過去の3着内（2024〜26）">🌟実績' + sa + '%</span>' : '') + '</td>' +
+            (hasRes ? '<td class="c' + (h.rank_result && h.rank_result <= 3 ? ' dm-in' : '') + '">' + esc(h.rank_result || '') + '</td>' : '') + '</tr>';
+    if (lines) html += '<tr class="dm-detail" data-for="' + i + '" hidden><td colspan="' + ncol + '">' + lines + '</td></tr>';
+  });
+  html += '</table></div>';
+  return { html: html, race: sp.race };
+}
+
+function paceBlock(d, race) {
+  var f = d.formation || {}, html = '';
+  var tenkai = race.filter(function (x) { return x.sec === '展開'; });
+  var other = race.filter(function (x) { return x.sec !== '展開'; });
+  if (f.first || tenkai.length) {
+    html += '<div class="line"><b>展開</b></div>';
+    if (tenkai.length) html += '<p class="note">' + esc(tenkai[0].p) + '</p>';
+    if (f.first) html += '<pre class="formation-fig dm-fig">1角 ' + esc(f.first) + '\n4角 ' + esc(f.last) + '</pre>';
+    if (tenkai.length > 1) html += '<details class="dm-fold"><summary>展開の続き</summary>' +
+      tenkai.slice(1).map(function (x) { return '<p>' + esc(x.p) + '</p>'; }).join('') + '</details>';
+  }
+  if (other.length) {
+    html += '<details class="dm-fold"><summary>2頭以上にかかわる材料 ' + other.length + '件</summary>' +
+      other.map(function (x) { return '<p><span class="dm-sec">' + esc(x.sec) + '</span>' + esc(x.p) + '</p>'; }).join('') + '</details>';
+  }
+  return html;
+}
+
+function fullCard(d) {
+  var t = horseTable(d);
+  var html = '<div class="vb-inner dm">';
+  html += renderResultLine(d);
+  html += t.html;
+  html += '<div class="dm-legend">馬を押すと材料の元の文。材料は読み物で、印・確率には入っていません（🛡️⚠️だけは集計で確かめた一言）。</div>';
+  html += paceBlock(d, t.race);
+  // 説明・注記はここに全部畳む
+  html += '<details class="dm-fold"><summary>表の見方・注記・くわしい数字</summary>';
+  html += '<p class="note">見方の説明は <a href="about.html#howto">使い方</a> にもあります。</p>';
+  html += '<div class="line">' + plainReason(d) + '</div>';
+  if ((d.bets || []).length) html += '<div class="bet">買い目（元の文）:</div><ul>' + d.bets.map(function (b) { return '<li>' + esc(withUmaban(soften(b), d)) + '</li>'; }).join('') + '</ul>';
+  (d.bet_notes || []).forEach(function (n) { html += '<div class="note">' + esc(soften(n)) + '</div>'; });
+  html += '<div class="note">' + plainGap(d.gap || {}) + '</div>' + modelNote(d);
+  html += '<div class="note">◎は勝つ確率がいちばん高い馬（サインのレースはサインの軸）。○▲△と表の並びは勝つ確率の順。</div>';
+  html += renderLearningProfile(d.learning_profile || {});
+  html += renderFormation(d);
+  html += renderDetail(d, (d.verdict || {}).reason);
+  html += '</details></div>';
+  return html;
+}
+
+// 行を押すと材料の元の文を開閉（CSP でインラインの onclick は使えないので委譲）
+document.addEventListener('click', function (e) {
+  var tr = e.target.closest && e.target.closest('tr.dm-tap');
+  if (!tr) return;
+  var det = tr.parentNode.querySelector('tr.dm-detail[data-for="' + tr.getAttribute('data-i') + '"]');
+  if (det) { det.hidden = !det.hidden; tr.classList.toggle('dm-open', !det.hidden); }
+});
 var LATEST_LIST = [];
 function fillMore(det) {
   if (!det || det._filled) return;
@@ -1566,7 +1721,8 @@ function initArchive() {
           return;
         }
         loadJSON(DATA + 'archive/' + file)   // 形は上で検査済み(/ \ ? # を含まない.json)
-          .then(function (d) { slot.innerHTML = renderVerdictCard(d); })
+          // 2026-12-07 以降のレースは最新予想と同じ形（総括＋もっと見るの表）。それより前は公開した時の形のまま
+          .then(function (d) { slot.innerHTML = (file.slice(0, 8) >= '20261207' && hasSokatsu(d)) ? renderCompactCard(d) : renderVerdictCard(d); })
           .catch(function (e) { slot.innerHTML = '<span class="note">読み込み失敗: ' + esc(e.message) + '</span>'; });
       });
     });
