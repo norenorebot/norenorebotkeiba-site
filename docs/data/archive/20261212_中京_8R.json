@@ -241,7 +241,7 @@
       "adjust": 510.30812672393404,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 6,
       "breakdown": {
         "env": 9.291588434520008,
         "time": 63.30810888958211,
@@ -391,7 +391,7 @@
       "adjust": 274.5977080716848,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 2,
       "breakdown": {
         "env": -27.552743038458857,
         "time": 13.92978970807137,
@@ -469,7 +469,7 @@
       "adjust": 145.7420947580231,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 1,
       "breakdown": {
         "env": 0.3370826642340887,
         "time": 15.07058277207183,
@@ -535,7 +535,7 @@
       "adjust": -282.0819382850516,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 3,
       "breakdown": {
         "env": 30.657104922274357,
         "time": 3.97971331211102,
@@ -599,7 +599,7 @@
       "adjust": -300.56002907894504,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 5,
       "breakdown": {
         "env": -37.43719083992971,
         "time": -14.387506879895959,
@@ -666,7 +666,7 @@
       "adjust": -552.8785476492162,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 4,
       "breakdown": {
         "env": -2.2741758059748918,
         "time": -15.74050988581384,
@@ -995,5 +995,89 @@
     "check": [],
     "note": "過去のデータから拾った比較材料です。"
   },
-  "hints_ver": 3
+  "hints_ver": 3,
+  "result": {
+    "status": "確定",
+    "reconciled_at": "2026-12-13",
+    "source": "jra_data_*.csv(日付+馬名結線)",
+    "race_key": {
+      "kaisai": "4名3",
+      "r": "8",
+      "race_name": "つわぶき賞",
+      "atama": 6
+    },
+    "finish": [
+      "ピクシーブラスト",
+      "シャドウアリア",
+      "セイウンリリーナ"
+    ],
+    "horses": [
+      {
+        "name": "ルージュセレーノ",
+        "rank": 6,
+        "note": null
+      },
+      {
+        "name": "ソニックアイル",
+        "rank": null,
+        "note": "競走除外"
+      },
+      {
+        "name": "シャドウアリア",
+        "rank": 2,
+        "note": null
+      },
+      {
+        "name": "ピクシーブラスト",
+        "rank": 1,
+        "note": null
+      },
+      {
+        "name": "セイウンリリーナ",
+        "rank": 3,
+        "note": null
+      },
+      {
+        "name": "ジャヤ",
+        "rank": 5,
+        "note": null
+      },
+      {
+        "name": "ビンチャリ",
+        "rank": 4,
+        "note": null
+      }
+    ],
+    "unmatched": [],
+    "bet": {
+      "tier": "step_umaren",
+      "axis": "ソニックアイル",
+      "axis_rank": null,
+      "axis_odds": null,
+      "partners": [
+        "ソニックアイル",
+        "シャドウアリア",
+        "ピクシーブラスト"
+      ],
+      "partners_src": "○▲△マーク(bets未パース)",
+      "in_odds_band": false,
+      "cost": 0.0,
+      "hit": null,
+      "payout": 0.0,
+      "note": "◎競走除外 / 試験運用の買い目(種類ごとの集計は result.trials) / ◎の単勝が3.0倍未満 → 買わない条件(集計対象外)"
+    },
+    "trials": [
+      {
+        "kind": "step_umaren",
+        "axis": "ソニックアイル",
+        "axis_rank": null,
+        "axis_odds": null,
+        "cost": 0.0,
+        "hit": null,
+        "payout": 0.0,
+        "note": "◎の単勝が3.0倍未満 → 買わない条件(集計対象外)",
+        "partner": "ルージュセレーノ"
+      }
+    ]
+  }
 }

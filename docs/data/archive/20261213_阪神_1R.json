@@ -232,7 +232,7 @@
       "adjust": 544.1738103895518,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 1,
       "breakdown": {
         "env": -76.29955249435534,
         "time": 47.25835450165776,
@@ -300,7 +300,7 @@
       "adjust": 386.2992417325281,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 2,
       "breakdown": {
         "env": -70.26156029854508,
         "time": 55.34802008532616,
@@ -367,7 +367,7 @@
       "adjust": 364.40389254069623,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 4,
       "breakdown": {
         "env": -69.3466092265906,
         "time": 21.325872371974512,
@@ -433,7 +433,7 @@
       "adjust": 309.9214829918767,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 7,
       "breakdown": {
         "env": -92.11432780992584,
         "time": 22.607592622711195,
@@ -501,7 +501,7 @@
       "adjust": 160.3588098436678,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 5,
       "breakdown": {
         "env": -91.64675352155803,
         "time": 17.45046059200845,
@@ -569,7 +569,7 @@
       "adjust": -320.22754107801416,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 8,
       "breakdown": {
         "env": -98.38031525150495,
         "time": 4.481793668199826,
@@ -635,7 +635,7 @@
       "adjust": -326.30341938683955,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 6,
       "breakdown": {
         "env": -74.23263722461513,
         "time": -7.758395822989041,
@@ -703,7 +703,7 @@
       "adjust": -296.42939373457125,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 3,
       "breakdown": {
         "env": -108.04452681772506,
         "time": -8.356438753979997,
@@ -772,7 +772,7 @@
       "adjust": -358.2885563223083,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 9,
       "breakdown": {
         "env": -99.81348074923727,
         "time": -1.0732881953255973,
@@ -838,7 +838,7 @@
       "adjust": -571.9543361261076,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 10,
       "breakdown": {
         "env": -89.93415015362814,
         "time": -25.00763164179879,
@@ -1248,5 +1248,97 @@
     "check": [],
     "note": "過去のデータから拾った比較材料です。"
   },
-  "hints_ver": 3
+  "hints_ver": 3,
+  "result": {
+    "status": "確定",
+    "reconciled_at": "2026-12-13",
+    "source": "jra_data_*.csv(日付+馬名結線)",
+    "race_key": {
+      "kaisai": "5阪4",
+      "r": "1",
+      "race_name": "２歳未勝利",
+      "atama": 11
+    },
+    "finish": [
+      "メイショウアンブル",
+      "ドミナント",
+      "ルーディン"
+    ],
+    "horses": [
+      {
+        "name": "メイショウアンブル",
+        "rank": 1,
+        "note": null
+      },
+      {
+        "name": "ドミナント",
+        "rank": 2,
+        "note": null
+      },
+      {
+        "name": "オンアロール",
+        "rank": 4,
+        "note": null
+      },
+      {
+        "name": "アンジュエール",
+        "rank": 7,
+        "note": null
+      },
+      {
+        "name": "フラジオレット",
+        "rank": 5,
+        "note": null
+      },
+      {
+        "name": "クインズローマ",
+        "rank": 8,
+        "note": null
+      },
+      {
+        "name": "タマモウララカ",
+        "rank": 6,
+        "note": null
+      },
+      {
+        "name": "ルーディン",
+        "rank": 3,
+        "note": null
+      },
+      {
+        "name": "キミチャン",
+        "rank": 9,
+        "note": null
+      },
+      {
+        "name": "フライトレディ",
+        "rank": 10,
+        "note": null
+      },
+      {
+        "name": "バンブトンウーノ",
+        "rank": null,
+        "note": "競走中止"
+      }
+    ],
+    "unmatched": [],
+    "bet": {
+      "tier": "none",
+      "axis": "メイショウアンブル",
+      "axis_rank": 1,
+      "axis_odds": 2.6,
+      "partners": [
+        "ドミナント",
+        "オンアロール",
+        "アンジュエール"
+      ],
+      "partners_src": "○▲△マーク(bets未パース)",
+      "in_odds_band": false,
+      "cost": 0.0,
+      "hit": null,
+      "payout": 0.0,
+      "note": "買い目なし → 見送った判断の事後確認(参考)。回収率には含めない"
+    },
+    "trials": []
+  }
 }
