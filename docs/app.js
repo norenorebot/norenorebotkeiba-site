@@ -1305,7 +1305,7 @@ function horseTable(d) {
     var tap = lines ? ' dm-tap' : '';
     html += '<tr class="dm-row' + tap + '" data-i="' + i + '">' +
             '<td class="c">' + esc(h.mark || '') + '</td><td class="c uma">' + esc(h.umaban || '') + '</td>' +
-            '<td class="wrapcell">' + esc(h.name) + (h.jockey ? ' <span class="jk">' + esc(h.jockey) + '</span>' : '') + hintLine(h) +
+            '<td class="wrapcell">' + esc(h.name) + ((h.style && h.style !== '—') ? '(' + esc(h.style) + ')' : '') + (h.jockey ? ' <span class="jk">' + esc(h.jockey) + '</span>' : '') + hintLine(h) +
             (labels.length || lines ? '<div class="dm-mat">' + labels.join('・') + (lines ? ' <span class="dm-more">▸</span>' : '') + '</div>' : '') + '</td>' +
             (hasCk ? '<td class="seihai c dm-ck">' + ck + '</td>' : '') +
             '<td class="num">' + pct(h.mc_win) + '</td>' +
