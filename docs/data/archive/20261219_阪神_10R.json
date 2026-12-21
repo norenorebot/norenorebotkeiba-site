@@ -250,7 +250,7 @@
       "adjust": 544.8845432686553,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 7,
       "breakdown": {
         "env": -117.24711343964327,
         "time": 76.54903400406772,
@@ -317,7 +317,7 @@
       "adjust": 592.8931303000102,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 2,
       "breakdown": {
         "env": 7.53720498665075,
         "time": 16.82649763602238,
@@ -383,7 +383,7 @@
       "adjust": 514.4269718329042,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 1,
       "breakdown": {
         "env": -56.21623821416904,
         "time": 33.94655201415276,
@@ -457,7 +457,7 @@
       "adjust": 1.1162652262244137,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 8,
       "breakdown": {
         "env": -102.5793056250591,
         "time": -12.164507828169016,
@@ -526,7 +526,7 @@
       "adjust": -152.79731438559816,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 5,
       "breakdown": {
         "env": -64.98385789299236,
         "time": 1.638393760335319,
@@ -594,7 +594,7 @@
       "adjust": -155.3567707255238,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 3,
       "breakdown": {
         "env": -69.1597276048594,
         "time": -17.73850385930963,
@@ -662,7 +662,7 @@
       "adjust": -471.45351382273157,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 6,
       "breakdown": {
         "env": -97.60560132634413,
         "time": -16.162917667734757,
@@ -731,7 +731,7 @@
       "adjust": -739.7365985609121,
       "odds": null,
       "swap": true,
-      "rank_result": null,
+      "rank_result": 4,
       "breakdown": {
         "env": -93.54165711834537,
         "time": -5.855050556785498,
@@ -799,7 +799,7 @@
       "adjust": -728.9377192910479,
       "odds": null,
       "swap": false,
-      "rank_result": null,
+      "rank_result": 9,
       "breakdown": {
         "env": -84.52326597332876,
         "time": 6.320502497420884,
@@ -1214,5 +1214,106 @@
     "check": [],
     "note": "過去のデータから拾った比較材料です。"
   },
-  "hints_ver": 3
+  "hints_ver": 3,
+  "result": {
+    "status": "確定",
+    "reconciled_at": "2026-12-20",
+    "source": "jra_data_*.csv(日付+馬名結線)",
+    "race_key": {
+      "kaisai": "5阪5",
+      "r": "10",
+      "race_name": "境港特別",
+      "atama": 9
+    },
+    "finish": [
+      "ニュークレド",
+      "メディテラニアン",
+      "シホノペルフェット"
+    ],
+    "horses": [
+      {
+        "name": "レイクラシック",
+        "rank": 7,
+        "note": null
+      },
+      {
+        "name": "メディテラニアン",
+        "rank": 2,
+        "note": null
+      },
+      {
+        "name": "ニュークレド",
+        "rank": 1,
+        "note": null
+      },
+      {
+        "name": "メイショウナルカミ",
+        "rank": 8,
+        "note": null
+      },
+      {
+        "name": "スズカミエール",
+        "rank": 5,
+        "note": null
+      },
+      {
+        "name": "シホノペルフェット",
+        "rank": 3,
+        "note": null
+      },
+      {
+        "name": "ライフセービング",
+        "rank": 6,
+        "note": null
+      },
+      {
+        "name": "アルベリック",
+        "rank": 4,
+        "note": null
+      },
+      {
+        "name": "ハイディージェン",
+        "rank": 9,
+        "note": null
+      }
+    ],
+    "unmatched": [],
+    "bet": {
+      "tier": "wide3",
+      "axis": "レイクラシック",
+      "axis_rank": 7,
+      "axis_odds": 1.7,
+      "partners": [
+        "メディテラニアン",
+        "ニュークレド",
+        "メイショウナルカミ"
+      ],
+      "partners_src": "○▲△マーク(bets未パース)",
+      "in_odds_band": false,
+      "cost": 300.0,
+      "hit": true,
+      "payout": 280.0,
+      "note": "試験運用の買い目(種類ごとの集計は result.trials)"
+    },
+    "trials": [
+      {
+        "kind": "wide3",
+        "axis": "レイクラシック",
+        "axis_rank": 7,
+        "axis_odds": 1.7,
+        "cost": 300.0,
+        "hit": true,
+        "payout": 280.0,
+        "note": "",
+        "horses": [
+          "レイクラシック",
+          "メディテラニアン",
+          "ニュークレド"
+        ],
+        "pairs_hit": [
+          "0103"
+        ]
+      }
+    ]
+  }
 }
