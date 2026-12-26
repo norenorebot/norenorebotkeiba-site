@@ -1169,6 +1169,7 @@ function renderCompactCard(d, idx) {
   html += markTable(d);
   if (av.kind === 'bet') html += plainBets(d);
   html += dayCheck(d, av.kind === 'bet');
+  html += onsiteBlock(d);
   html += '<div class="commentary story"><div class="commentary-h">総括</div>' +
           d.story.sections['総括'].map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
           '<div class="note">※ ' + ((d.special || {}).note ? 'いつもの計算と見立てを合わせて書いた予想記事です。買い推奨には入れていません。' : '過去のデータから書いた読み物です。予想の印・確率には使っていません。') + '</div></div>';
@@ -1208,6 +1209,36 @@ function dayCheck(d, isBet) {
   return '<details class="day-check"' + (isBet ? ' open' : '') + '><summary>当日チェック（馬体重は発走の約70分前に発表）</summary><ul>' +
          lines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></details>';
 }
+/* 現地メモ（2026-12-27〜、onsite_info.py）: 競馬場で見る用。流れ別の見込み・コースの4角の位置・馬体重・騎手のここでの成績。印・確率・買い目には入れていない */
+function onsiteBlock(d) {
+  var o = d.onsite;
+  if (!o) return '';
+  var html = '<details class="day-check onsite"><summary>現地メモ（' + (o.flow ? '流れ・' : '') + 'コース・馬体重・騎手）</summary>';
+  (o.course || []).forEach(function (t) { html += '<p class="note">' + esc(t) + '</p>'; });
+  var f = o.flow;
+  if (f) {
+    (f.lines || []).forEach(function (t) { html += '<p class="note">' + esc(t) + '</p>'; });
+    var top = f.rows.slice().sort(function (a, b) { return Math.max.apply(null, b.p) - Math.max.apply(null, a.p); }).slice(0, 8);
+    html += '<div class="tablewrap"><table class="dm-tbl"><tr><th class="c uma">番</th><th>勝つ見込み</th><th class="num">遅い</th><th class="num">ふつう</th><th class="num">速い</th></tr>' +
+      top.map(function (r) {
+        var m = Math.max.apply(null, r.p), sp = m - Math.min.apply(null, r.p);
+        return '<tr><td class="c uma">' + esc(r.u) + '</td><td class="wrapcell">' + esc((r.mark || '') + r.name) + '</td>' +
+          r.p.map(function (v) { var s = (v * 100).toFixed(0) + '%'; return '<td class="num">' + (sp >= 0.015 && v === m ? '<b>' + s + '</b>' : s) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</table></div>';
+  }
+  var rows = (o.rows || []).slice().sort(function (a, b) { return a.u - b.u; });
+  html += '<div class="tablewrap"><table class="dm-tbl"><tr><th class="c uma">番</th><th>馬名・騎手（ここでの成績）</th><th class="num">前走の体重</th></tr>' +
+    rows.map(function (r) {
+      var g = r.good, j = r.jk;
+      return '<tr><td class="c uma">' + esc(r.u) + '</td><td class="wrapcell">' + esc((r.mark || '') + r.name) +
+        (j ? '<br><span class="jk">' + esc(j[0]) + (j[1] ? ' ' + j[1] + '走 ' + j[2] + '勝・3着内' + j[3] + (j[1] >= 20 ? '（人気どおりなら' + Math.round(j[4]) + '）' : '') : ' このコースは直近3年で初めて') + '</span>' : '') + '</td>' +
+        '<td class="num">' + (r.wt ? r.wt + 'kg' : '—') + (g ? '<br><span class="jk">3着内の時 ' + (g[0] === g[1] ? g[0] : g[0] + '〜' + g[1]) + '</span>' : '') +
+        (r.weeks >= 10 ? '<br><span class="jk">' + r.weeks + '週ぶり</span>' : '') + '</td></tr>';
+    }).join('') + '</table></div>';
+  html += '<p class="note">※ ' + (f ? '流れ別の数字は、遅い流れで前の馬が得をする過去の傾向から出した目安。' : '') + '騎手は同じ競馬場・同じ距離の直近3年。印と買い目には使っていません。</p>';
+  return html + '</details>';
+}
+
 /* 「もっと見る」の中身（2026-12-09〜。旧: renderVerdictCard の流用）。数字と表を主役に: 比較材料は馬ごとの短い札にして表の中へ（行を押すと元の文）、
    調教は 🌟・終い・全体の順位、印なしの🌟は実績の3着内、説明・注記は「表の見方・注記・くわしい数字」1つに畳む。 */
 // 印なしの🌟の実績（exp_unmarked_chokyo.py、2024〜26・8頭以上）: 表の3着内の見込みの帯ごとの実際の3着内。
