@@ -1303,6 +1303,7 @@ function splitStory(d) {
 // 調教の列（今の表と同じ 🌟/🌟🌟 と終いの順位。くわしい内訳は押した時の欄へ）
 function ckCell(h) {
   var c = h.chokyo_rank;
+  if (h.chokyo_note && !h.chokyo) return '<span class="jk">' + esc(h.chokyo_note) + '</span>';   // 美浦・栗東の記録に無い馬（海外の馬など）。記事から（special_sokatsu.py）
   if (!h.chokyo && !(c && c.f1_pct !== undefined && c.f1_pct <= 1)) return '';
   var both = c && c.pct <= 1 && c.f1_pct <= 1;
   var star = h.chokyo ? (both ? '🌟🌟' : '🌟') : '';
